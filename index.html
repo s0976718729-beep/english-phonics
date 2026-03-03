@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>English Phonics App</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+}
+
+.container {
+  background: white;
+  width: 450px;
+  margin: 60px auto;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 8px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #45a049;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>自然發音學習</h1>
+
+  <p>請輸入英文單字：</p>
+  <input type="text" id="wordInput">
+  <br>
+
+  <button onclick="searchWord()">查詢</button>
+  <button onclick="speakWord()">🔊 發音</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+
+let dictionary = {
+  apple: {
+    phonics: "a = /æ/ (short a) + pp + le",
+    family: ["app", "apply", "happy"]
+  },
+  cat: {
+    phonics: "c = /k/ + a = /æ/ + t",
+    family: ["bat", "hat", "mat"]
+  }
+};
+
+function searchWord() {
+  let word = document.getElementById("wordInput").value.toLowerCase();
+  let data = dictionary[word];
+
+  if (data) {
+    document.getElementById("result").innerHTML =
+      "🔤 發音拆解：<br>" +
+      data.phonics +
+      "<br><br>🌱 延伸單字：<br>" +
+      data.family.join(", ");
+  } else {
+    document.getElementById("result").innerText = "查不到這個單字";
+  }
+}
+
+function speakWord() {
+  let word = document.getElementById("wordInput").value;
+  let speech = new SpeechSynthesisUtterance(word);
+  speech.lang = "en-US";
+  window.speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+</html>
